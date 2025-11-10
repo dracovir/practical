@@ -1,0 +1,79 @@
+Exp3
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
+entity mod25 is
+Port ( rst : in STD_LOGIC;
+       pr : in STD_LOGIC;
+       clk : in STD_LOGIC;
+       dir : in STD_LOGIC;
+       Q : out STD_LOGIC_VECTOR (4 downto 0));
+end mod25;
+
+architecture mod25_arch of mod25 is
+signal Qtemp : STD_LOGIC_VECTOR (4 downto 0) := "00000";
+begin
+process(rst,pr,clk,dir)
+begin
+if rst='1' then
+   Qtemp <= (OTHERS =>'0');
+elsif pr='1' then
+   Qtemp <= (OTHERS =>'1');
+elsif falling_edge(clk) then
+   if dir = '1' then
+      if Qtemp < 24 then
+         Qtemp <= Qtemp + 1;
+      else
+         Qtemp <= "00000";
+      end if;
+   else
+      if Qtemp > 7 then
+         Qtemp <= Qtemp - 1;
+      else
+         Qtemp <= "11111";
+      end if;
+   end if;
+end if;
+end process;
+Q<=Qtemp;
+end mod25_arch; 
+ 
+
+
+
+ 
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+-- FPGA projects using Verilog code VHDL code
+-- fpga4student.com: FPGA projects, Verilog projects, VHDL projects
+-- VHDL project: VHDL code for counters with testbench
+-- VHDL project: Testbench VHDL code for up-down counter entity tb_counters is
+end tb_counters;
+architecture Behavioral of tb_counters is component UPDOWN_COUNTER
+Port ( clk: in std_logic; -- clock input reset: in std_logic; -- reset input
+up_down: in std_logic;
+counter: out std_logic_vector(3 downto 0) -- output 4-bit counter
+);
+end component;
+signal reset,clk,up_down: std_logic;
+signal counter:std_logic_vector(3 downto 0);
+
+begin
+dut: UPDOWN_COUNTER port map (clk => clk, reset=>reset, up_down => up_down, counter => counter);
+-- Clock process definitions clock_process :process
+begin
+clk <= '0'; wait for 10 ns; clk <= '1'; wait for 10 ns;
+end process;
+
+-- Stimulus process stim_proc: process begin
+-- hold reset state for 100 ns. reset <= '1';
+up_down <= '0'; wait for 20 ns; reset <= '0';
+wait for 300 ns; up_down <= '1'; wait;
+end process; end Behavioral;
+ 
+
+ 
+
+ 
+
